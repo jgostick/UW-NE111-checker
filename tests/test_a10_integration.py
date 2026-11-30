@@ -13,10 +13,10 @@ from ne111_checker.registry import get_assignment
 PUBLIC_ANSWERS = {
     "Q1": "import numpy as np\ndef A10Q1(x, y):\n    return np.array([1.0, 2.0, 5.0, 6.0])\n",
     "Q2": "import numpy as np\ndef A10Q2(y, k):\n    return np.array([4.0, 6.0, 8.0])\n",
-    "Q3": "def A10Q3(f, df, x0, tol=1e-6, max_iter=100):\n    return 3.0, 4\n",
-    "Q4": "def A10Q4(table, target):\n    return 2 if target > 40 else 0\n",
+    "Q3": "def A10Q3(f, a, b, tol=1e-6):\n    return 3.0\n",
+    "Q4": "def A10Q4(y, threshold):\n    return 3 if threshold < 3 else 0\n",
     "Q5": "def A10Q5(h0, k, t_end, dt):\n    return 0.998\n",
-    "Q6": "def A10Q6(f, a, b, tol=1e-5, max_doublings=12):\n    return 2.0, 256\n",
+    "Q6": "def A10Q6(f, a, b, n):\n    return 1.89612 if n < 10 else 2.0\n",
 }
 
 
@@ -42,12 +42,12 @@ def test_a10_accepts_public_examples(tmp_path, question: str) -> None:
 @pytest.mark.parametrize(
     ("question", "source"),
     (
-        ("Q3", "def A10Q3(f, df, x0, tol=1e-6, max_iter=100):\n    return 3.0, 5\n"),
-        ("Q4", "def A10Q4(table, target):\n    return 3\n"),
+        ("Q3", "def A10Q3(f, a, b, tol=1e-6):\n    return 2.5\n"),
+        ("Q4", "def A10Q4(y, threshold):\n    return 3\n"),
         ("Q5", "def A10Q5(h0, k, t_end, dt):\n    return 1.0\n"),
         (
             "Q6",
-            "def A10Q6(f, a, b, tol=1e-5, max_doublings=12):\n    return 2.0, 128\n",
+            "def A10Q6(f, a, b, n):\n    return 2.0\n",
         ),
     ),
 )

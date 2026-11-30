@@ -4,10 +4,8 @@ from __future__ import annotations
 
 import numpy as np
 
-from ..checks import Approx, Equals, ItemAt, LengthIs, TypeIs
+from ..checks import Approx, Equals, TypeIs
 from ..models import Assignment, Case, Question
-
-_TABLE = [10.0, 20.0, 35.0, 50.0, 80.0]
 
 ASSIGNMENT = Assignment(
     id="A10",
@@ -40,27 +38,29 @@ ASSIGNMENT = Assignment(
         ),
         Question(
             "Q3",
-            "Root finding with Newton's method",
+            "Root finding with bisection",
             (
                 Case(
                     "Q3.1",
-                    args=(lambda x: x**2 - 9.0, lambda x: 2.0 * x, 5.0),
-                    kwargs={"tol": 1e-8},
-                    checks=(
-                        TypeIs(tuple),
-                        LengthIs(2),
-                        ItemAt(0, Approx(3.0, atol=1e-7)),
-                        ItemAt(1, Equals(4)),
-                    ),
+                    args=(lambda x: x**2 - 9.0, 0.0, 5.0),
+                    checks=(Approx(3.0, atol=1e-6),),
                 ),
             ),
         ),
         Question(
             "Q4",
-            "Binary search on a calibration table",
+            "Count threshold crossings",
             (
-                Case("Q4.1", args=(_TABLE, 42.0), checks=(Equals(2),)),
-                Case("Q4.2", args=(_TABLE, 12.0), checks=(Equals(0),)),
+                Case(
+                    "Q4.1",
+                    args=([1.0, 3.0, 4.0, 2.0, 0.0, 3.0], 2.5),
+                    checks=(Equals(3),),
+                ),
+                Case(
+                    "Q4.2",
+                    args=([1.0, 3.0, 4.0, 2.0, 0.0, 3.0], 5.0),
+                    checks=(Equals(0),),
+                ),
             ),
         ),
         Question(
@@ -76,18 +76,17 @@ ASSIGNMENT = Assignment(
         ),
         Question(
             "Q6",
-            "Automatic step-doubling integration",
+            "Trapezoid rule integration",
             (
                 Case(
                     "Q6.1",
-                    args=(np.sin, 0.0, np.pi),
-                    kwargs={"tol": 1e-4},
-                    checks=(
-                        TypeIs(tuple),
-                        LengthIs(2),
-                        ItemAt(0, Approx(2.0, rtol=1e-3)),
-                        ItemAt(1, Equals(256)),
-                    ),
+                    args=(np.sin, 0.0, np.pi, 4),
+                    checks=(Approx(1.89612, rtol=1e-5),),
+                ),
+                Case(
+                    "Q6.2",
+                    args=(np.sin, 0.0, np.pi, 400),
+                    checks=(Approx(2.0, rtol=1e-4),),
                 ),
             ),
         ),

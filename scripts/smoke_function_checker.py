@@ -29,7 +29,7 @@ _SUBMISSIONS = {
         "    ax.imshow([[0, 1, 2], [3, 4, 5]])\n"
         "    return fig, ax\n"
     ),
-    "A10": "def A10Q3(f, df, x0, tol=1e-6, max_iter=100):\n    return 3.0, 4\n",
+    "A10": "def A10Q3(f, a, b, tol=1e-6):\n    return 3.0\n",
 }
 
 
