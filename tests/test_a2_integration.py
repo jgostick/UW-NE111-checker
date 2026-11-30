@@ -48,4 +48,4 @@ def test_public_a2_reference_notebook_passes(tmp_path) -> None:
 
     assert all(result.passed for result in results)
     assert sum(len(result.cases) for result in results) == 29
-    assert assignment_ids() == tuple(f"A{number}" for number in range(1, 10))
+    assert assignment_ids() == tuple(f"A{number}" for number in range(1, 11))

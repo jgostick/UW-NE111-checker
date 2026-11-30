@@ -11,11 +11,17 @@ from .assignments.a6 import ASSIGNMENT as A6
 from .assignments.a7 import ASSIGNMENT as A7
 from .assignments.a8 import ASSIGNMENT as A8
 from .assignments.a9 import ASSIGNMENT as A9
+from .assignments.a10 import ASSIGNMENT as A10
 from .models import Assignment
 
 _ASSIGNMENTS = {
-    assignment.id: assignment for assignment in (A1, A2, A3, A4, A5, A6, A7, A8, A9)
+    assignment.id: assignment
+    for assignment in (A1, A2, A3, A4, A5, A6, A7, A8, A9, A10)
 }
+
+
+def _assignment_number(assignment_id: str) -> int:
+    return int(assignment_id[1:])
 
 
 def get_assignment(assignment_id: str) -> Assignment:
@@ -23,11 +29,11 @@ def get_assignment(assignment_id: str) -> Assignment:
     try:
         return _ASSIGNMENTS[normalized]
     except KeyError as error:
-        available = ", ".join(sorted(_ASSIGNMENTS))
+        available = ", ".join(assignment_ids())
         raise KeyError(
             f"Unknown assignment {assignment_id!r}. Available: {available}"
         ) from error
 
 
 def assignment_ids() -> tuple[str, ...]:
-    return tuple(sorted(_ASSIGNMENTS))
+    return tuple(sorted(_ASSIGNMENTS, key=_assignment_number))

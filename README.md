@@ -31,7 +31,7 @@ python3 -m pip install "https://github.com/jgostick/UW-NE111-checker/archive/ref
 
 ## Using the checker
 
-For each work session, launch the required assignment (`A1` through `A9`).
+For each work session, launch the required assignment (`A1` through `A10`).
 Use these commands rather than a bare `ne111-checker` command: they always use
 the same Python installation that installed the checker.
 
